@@ -39,9 +39,13 @@
     });
     n.start(t);
   }
+  var lastPlay = 0, current = null;
   function play() {
+    if (Date.now() - lastPlay < 120) return;   // 연달아 두 번 울리지 않게
+    lastPlay = Date.now();
     try {
-      if (useCustom) { var a = custom.cloneNode(); a.volume = 0.7; a.play(); }
+      if (current) { current.pause(); current = null; }
+      if (useCustom) { current = custom.cloneNode(); current.volume = 0.7; current.play(); }
       else synth();
     } catch (e) {}
   }
