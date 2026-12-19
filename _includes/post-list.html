@@ -1,0 +1,15 @@
+{% if include.posts.size > 0 %}
+<ul class="post-list">
+  {% for post in include.posts limit: include.limit | default: 100 %}
+  <li class="slot">
+    <a href="{{ post.url | relative_url }}">
+      <span class="slot-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <span class="slot-title">{% if include.show_cat and post.category %}[{{ site.categories_ko[post.category] | default: post.category }}] {% endif %}{{ post.title }}</span>
+      <span class="slot-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">아직 캔 블록이 없어요. 첫 글을 기다리는 중!</p>
+{% endif %}

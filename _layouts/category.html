@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<section class="panel">
+  <h1 class="panel-title">{{ page.title }}</h1>
+  <div class="panel-body"><p>{{ page.description }}</p></div>
+</section>
+{% assign posts = site.posts | where: "category", page.category %}
+{% include post-list.html posts=posts %}

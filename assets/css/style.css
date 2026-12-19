@@ -145,13 +145,9 @@ a { color: #2f6fb8; }
 
 /* ---------- 바닥 ---------- */
 .bedrock {
-  padding: calc(var(--block) * 2 + 32px) 16px 32px;
+  height: calc(var(--block) * 3);
   background: url("../img/stone.png") 0 0 / var(--block) repeat-x,
               url("../img/stone.png") 0 var(--block) / var(--block) repeat-x; text-align: center; color: #e4dcf5; text-shadow: 2px 2px 0 #000; }
-.bedrock a { color: #d4a8ff; }
-.footer-inner { display: inline-block; padding: 12px 24px; background: rgba(20,18,28,.7); border: 3px solid #000; }
-.footer-inner p { margin: 4px 0; }
-.small { font-family: "Galmuri9"; font-size: 12px; opacity: .8; }
 
 @media (max-width: 600px) {
   :root { --block: 32px; }
@@ -161,3 +157,6 @@ a { color: #2f6fb8; }
 @media (prefers-reduced-motion: reduce) {
   .cloud { animation: none; }
 }
+
+.tag.cat { background: #5f8f3e; color: #fff; text-decoration: none; margin-left: 8px; }
+.empty { padding: 20px; text-align: center; color: #fff; background: rgba(27,20,14,.75); border: 4px solid var(--edge); }

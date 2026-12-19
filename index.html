@@ -11,14 +11,4 @@ title: 홈
 </section>
 
 <h2 class="layer-label">최근 글</h2>
-<ul class="post-list">
-  {% for post in site.posts limit: 10 %}
-  <li class="slot">
-    <a href="{{ post.url | relative_url }}">
-      <span class="slot-date">{{ post.date | date: "%Y.%m.%d" }}</span>
-      <span class="slot-title">{{ post.title }}</span>
-      <span class="slot-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</span>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+{% include post-list.html posts=site.posts limit=10 show_cat=true %}

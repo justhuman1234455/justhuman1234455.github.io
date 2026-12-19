@@ -22,10 +22,18 @@ plugins:
 nav:
   - title: "홈"
     url: /
-  - title: "글 목록"
-    url: /archive/
-  - title: "소개"
-    url: /about/
+  - title: "개발일지"
+    url: /devlog/
+  - title: "프로젝트"
+    url: /projects/
+  - title: "TIL"
+    url: /til/
+
+# 카테고리 이름 (글 머리말의 category 값 → 화면에 보이는 이름)
+categories_ko:
+  devlog: "개발일지"
+  projects: "프로젝트"
+  til: "TIL"
 
 defaults:
   - scope: { path: "", type: posts }

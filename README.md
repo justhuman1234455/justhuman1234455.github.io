@@ -17,12 +17,15 @@ I want to upload my writing to see how Ive grown
 ```
 ---
 title: "글 제목"
-tags: [일기, 공부]
+category: til
+tags: [공부]
 ---
 ```
 
 ## 자주 바꾸는 곳
-- 제목·소개·메뉴: `_config.yml`
+- 제목·메뉴: `_config.yml`
+- 글 분류: 머리말에 `category: devlog` / `projects` / `til` 중 하나
+- 클릭 소리: `assets/js/click-sound.js`
 - 색·블록 크기: `assets/css/style.css` 맨 위 `:root`
 - 텍스처 다시 그리기: `python3 _tools/make_tiles.py`
 
