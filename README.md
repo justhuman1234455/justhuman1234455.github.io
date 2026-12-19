@@ -4,7 +4,7 @@ I want to upload my writing to see how Ive grown
 ---
 
 
-블록 지층(잔디 → 흙 → 돌 → 깊은 돌) 배경의 도트 테마 블로그예요. 텍스처는 `_tools/make_tiles.py`로 직접 그린 오리지널이고, 폰트는 Galmuri(SIL OFL)를 포함했어요.
+블록 지층(잔디 → 흙 → 돌 → 깊은 돌) 배경의 픽셀 테마 블로그예요. 텍스처는 `_tools/make_tiles.py`로 직접 그린 오리지널이고, 폰트는 Galmuri(SIL OFL)를 포함했어요.
 
 ## 올리는 방법
 1. GitHub에서 **justhuman1234455.github.io** 라는 이름의 Public 저장소를 만듭니다.
@@ -17,7 +17,7 @@ I want to upload my writing to see how Ive grown
 ```
 ---
 title: "글 제목"
-tags: [Snito, 도트]
+tags: [일기, 공부]
 ---
 ```
 

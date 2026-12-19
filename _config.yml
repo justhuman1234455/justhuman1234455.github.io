@@ -1,6 +1,6 @@
 # ── 사이트 기본 정보 (여기만 바꿔도 대부분 반영돼요) ──
-title: "준우의 픽셀 공방"
-description: "2D 도트 RPG 「Snito」를 만드는 개발 일지"
+title: "준우의 블록 노트"
+description: "내가 얼마나 성장했는지, 한 블록씩 쌓아 가는 기록"
 author: "정준우"
 url: "https://justhuman1234455.github.io"
 baseurl: ""            # 저장소 이름이 justhuman1234455.github.io 이면 비워 두세요

@@ -57,19 +57,12 @@ a { color: #2f6fb8; }
 .tagline { display: inline-block; margin: 8px 0 24px; padding: 2px 12px; color: #ffffb0; font-size: 15px; text-shadow: 2px 2px 0 #000; background: rgba(30,40,70,.55); }
 .sky-inner > .logo { display: block; width: fit-content; margin: 0 auto; }
 
-/* 잔디 지면 + 걸어다니는 Snito */
+/* 잔디 지면 */
 .ground {
   position: absolute; left: 0; right: 0; bottom: 0; height: var(--block);
   background: url("../img/grass.png") repeat-x; background-size: var(--block);
   box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
 }
-.walker {
-  position: absolute; bottom: var(--block); left: -100px; width: 96px; height: 108px; z-index: 1;
-  background: url("../img/snito_walk_right.png") 0 0 / 768px 108px no-repeat;
-  animation: walk-frames .8s steps(8) infinite, walk-across 28s linear infinite;
-}
-@keyframes walk-frames { to { background-position: -768px 0; } }
-@keyframes walk-across { from { left: -100px; } to { left: 100%; } }
 
 /* ---------- 지하 (본문) ---------- */
 .underground {
@@ -112,7 +105,7 @@ a { color: #2f6fb8; }
 
 .hero-card { display: flex; gap: 24px; align-items: center; padding: 24px; }
 .hero-card h2 { margin: 0 0 8px; }
-.avatar { flex: none; background: #b8d8ff; border: 4px solid var(--edge); padding: 4px; }
+.avatar { flex: none; border: 4px solid var(--edge); box-shadow: 6px 6px 0 rgba(0,0,0,.3); }
 
 .layer-label {
   display: inline-block; margin: 0 0 16px; padding: 4px 14px; font-size: 18px;
@@ -166,6 +159,5 @@ a { color: #2f6fb8; }
   .prose .float-right { float: none; display: block; margin: 0 auto 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cloud, .walker { animation: none; }
-  .walker { left: 10%; }
+  .cloud { animation: none; }
 }
