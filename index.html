@@ -1,0 +1,24 @@
+---
+layout: default
+title: 홈
+---
+<section class="panel hero-card">
+  <img class="pix avatar" src="{{ '/assets/img/snito_idle.png' | relative_url }}" alt="Snito" width="96" height="108">
+  <div>
+    <h2>어서 와요, 모험가!</h2>
+    <p>여기는 도트 RPG <strong>「Snito」</strong>를 한 블록씩 쌓아 올리는 개발 일지예요. 캐릭터 도트, 애니메이션, Unity 작업 기록을 남깁니다.</p>
+  </div>
+</section>
+
+<h2 class="layer-label">최근 글</h2>
+<ul class="post-list">
+  {% for post in site.posts limit: 10 %}
+  <li class="slot">
+    <a href="{{ post.url | relative_url }}">
+      <span class="slot-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <span class="slot-title">{{ post.title }}</span>
+      <span class="slot-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

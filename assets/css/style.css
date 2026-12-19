@@ -1,0 +1,171 @@
+/* ===== 블록 픽셀 테마 ===== */
+@font-face { font-family: "Galmuri11"; src: url("../fonts/Galmuri11.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Galmuri11"; font-weight: 700; src: url("../fonts/Galmuri11-Bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Galmuri9"; src: url("../fonts/Galmuri9.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --block: 48px;               /* 배경 블록 한 칸 크기 (16px 텍스처 x3) */
+  --ink: #2b2118;
+  --paper: #e9dcc0;
+  --paper-dark: #cdbb96;
+  --edge: #1b140e;
+  --grass: #68ac48;
+  --sky-top: #5f9df0;
+  --sky-bottom: #a9d4ff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Galmuri11", "Galmuri9", monospace;
+  font-size: 16px; line-height: 1.8; color: var(--ink);
+  background: #3c3c4a url("../img/deep.png") repeat; background-size: var(--block);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+}
+img.pix, .pix img { image-rendering: pixelated; }
+a { color: #2f6fb8; }
+
+/* ---------- 하늘 ---------- */
+.sky {
+  position: relative; overflow: hidden;
+  padding: 56px 16px calc(var(--block) + 72px);
+  text-align: center;
+  background: linear-gradient(to bottom,
+    var(--sky-top) 0 20%, #6ba8f3 20% 40%, #7cb5f6 40% 60%, #92c4fa 60% 80%, var(--sky-bottom) 80% 100%);
+}
+.sun { position: absolute; top: 28px; right: 10%; width: 48px; height: 48px; background: #fff2a8;
+  box-shadow: 0 0 0 8px #ffe066; }
+.clouds .cloud {
+  position: absolute; width: 144px; height: 48px;
+  background: url("../img/cloud.png") no-repeat; background-size: 100% 100%;
+  animation: drift linear infinite;
+}
+.c1 { top: 24px;  animation-duration: 70s; animation-delay: -10s; }
+.c2 { top: 96px;  animation-duration: 95s; animation-delay: -60s; transform: scale(1.4); }
+.c3 { top: 150px; animation-duration: 80s; animation-delay: -35s; }
+.c4 { top: 60px;  animation-duration: 110s; animation-delay: -85s; transform: scale(.8); }
+@keyframes drift { from { left: -200px; } to { left: 110%; } }
+
+.sky-inner { position: relative; z-index: 2; }
+.logo {
+  display: inline-block; font-family: "Galmuri11"; font-weight: 700;
+  font-size: clamp(28px, 6vw, 52px); line-height: 1.2; color: #fff; text-decoration: none;
+  text-shadow: 4px 4px 0 #2a3a5a, -2px -2px 0 #2a3a5a, 2px -2px 0 #2a3a5a, -2px 2px 0 #2a3a5a;
+  letter-spacing: 2px;
+}
+.tagline { display: inline-block; margin: 8px 0 24px; padding: 2px 12px; color: #ffffb0; font-size: 15px; text-shadow: 2px 2px 0 #000; background: rgba(30,40,70,.55); }
+.sky-inner > .logo { display: block; width: fit-content; margin: 0 auto; }
+
+/* 잔디 지면 + 걸어다니는 Snito */
+.ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--block);
+  background: url("../img/grass.png") repeat-x; background-size: var(--block);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+}
+.walker {
+  position: absolute; bottom: var(--block); left: -100px; width: 96px; height: 108px; z-index: 1;
+  background: url("../img/snito_walk_right.png") 0 0 / 768px 108px no-repeat;
+  animation: walk-frames .8s steps(8) infinite, walk-across 28s linear infinite;
+}
+@keyframes walk-frames { to { background-position: -768px 0; } }
+@keyframes walk-across { from { left: -100px; } to { left: 100%; } }
+
+/* ---------- 지하 (본문) ---------- */
+.underground {
+  background: url("../img/dirt.png") repeat; background-size: var(--block);
+  padding: 40px 16px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+
+/* ---------- 버튼 ---------- */
+.menu { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 8px 20px; font: inherit; font-size: 15px;
+  color: #fff; text-decoration: none; text-shadow: 2px 2px 0 #3a3a3a;
+  background: #8b8b8b;
+  border: 3px solid var(--edge);
+  box-shadow: inset 3px 3px 0 #c6c6c6, inset -3px -3px 0 #555;
+  cursor: pointer;
+}
+.btn:hover, .btn:focus-visible { background: #7a9e5a; box-shadow: inset 3px 3px 0 #a8d27e, inset -3px -3px 0 #3f6128; outline: none; }
+.btn:active { box-shadow: inset 3px 3px 0 #555, inset -3px -3px 0 #c6c6c6; }
+.btn.is-active { background: #5f8f3e; box-shadow: inset 3px 3px 0 #8cc463, inset -3px -3px 0 #2f4e1c; }
+
+/* ---------- 패널 ---------- */
+.panel {
+  background: var(--paper);
+  border: 4px solid var(--edge);
+  box-shadow: inset 4px 4px 0 #fff6e0, inset -4px -4px 0 var(--paper-dark), 8px 8px 0 rgba(0,0,0,.35);
+  margin-bottom: 32px;
+}
+.panel-title, .panel > h1.panel-title {
+  margin: 0; padding: 14px 24px;
+  background: url("../img/plank.png") repeat; background-size: 48px;
+  border-bottom: 4px solid var(--edge);
+  color: #fff; text-shadow: 2px 2px 0 #3b2614;
+}
+.panel-title h1, h1.panel-title { font-size: 24px; line-height: 1.4; margin: 0; }
+.meta { margin: 6px 0 0; font-family: "Galmuri9"; font-size: 13px; color: #fff3d6; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 6px; background: #3b2614; color: #ffe9a8; }
+.panel-body { padding: 24px; }
+
+.hero-card { display: flex; gap: 24px; align-items: center; padding: 24px; }
+.hero-card h2 { margin: 0 0 8px; }
+.avatar { flex: none; background: #b8d8ff; border: 4px solid var(--edge); padding: 4px; }
+
+.layer-label {
+  display: inline-block; margin: 0 0 16px; padding: 4px 14px; font-size: 18px;
+  color: #fff; background: rgba(27,20,14,.75); text-shadow: 2px 2px 0 #000;
+}
+
+/* 인벤토리 칸 같은 글 목록 */
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.slot a {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; padding: 16px 20px;
+  color: var(--ink); text-decoration: none;
+  background: #c6c6c6; border: 4px solid var(--edge);
+  box-shadow: inset 4px 4px 0 #8b8b8b, inset -4px -4px 0 #fff;
+}
+.slot a:hover { background: #d8ecc4; }
+.slot-date { font-family: "Galmuri9"; font-size: 13px; background: var(--edge); color: #9fe870; padding: 0 8px; align-self: start; }
+.slot-title { font-weight: 700; font-size: 18px; }
+.slot-excerpt { grid-column: 1 / -1; font-size: 14px; color: #4a4038; }
+
+/* ---------- 본문 서식 ---------- */
+.prose h2 { font-size: 20px; margin: 32px 0 8px; padding-left: 12px; border-left: 8px solid var(--grass); }
+.prose h3 { font-size: 18px; }
+.prose img { max-width: 100%; }
+.prose .zoom3 { width: 768px; max-width: 100%; height: auto; background: #b8d8ff; border: 4px solid var(--edge); }
+.prose .float-right { float: right; margin: 0 0 12px 16px; background: #b8d8ff; border: 4px solid var(--edge); padding: 4px; }
+.prose blockquote { margin: 16px 0; padding: 12px 16px; background: #d9e9c8; border: 3px dashed #4b7a2e; }
+.prose code { font-family: "Galmuri11", monospace; background: #3a3a46; color: #b8f28c; padding: 1px 6px; }
+.prose pre { background: #23232c; color: #e6e6e6; padding: 16px; overflow-x: auto; border: 4px solid var(--edge);
+  box-shadow: inset 4px 4px 0 #3a3a46; }
+.prose pre code { background: none; color: inherit; padding: 0; }
+.prose table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+.prose th, .prose td { border: 3px solid var(--edge); padding: 6px 12px; text-align: left; }
+.prose th { background: #5f8f3e; color: #fff; }
+.prose td { background: #f3ead6; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- 바닥 ---------- */
+.bedrock {
+  padding: calc(var(--block) * 2 + 32px) 16px 32px;
+  background: url("../img/stone.png") 0 0 / var(--block) repeat-x,
+              url("../img/stone.png") 0 var(--block) / var(--block) repeat-x; text-align: center; color: #e4dcf5; text-shadow: 2px 2px 0 #000; }
+.bedrock a { color: #d4a8ff; }
+.footer-inner { display: inline-block; padding: 12px 24px; background: rgba(20,18,28,.7); border: 3px solid #000; }
+.footer-inner p { margin: 4px 0; }
+.small { font-family: "Galmuri9"; font-size: 12px; opacity: .8; }
+
+@media (max-width: 600px) {
+  :root { --block: 32px; }
+  .hero-card { flex-direction: column; text-align: center; }
+  .prose .float-right { float: none; display: block; margin: 0 auto 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .walker { animation: none; }
+  .walker { left: 10%; }
+}

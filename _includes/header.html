@@ -1,0 +1,20 @@
+<header class="sky">
+  <div class="clouds" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="sky-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="tagline">{{ site.description }}</p>
+    <nav class="menu">
+      {% for item in site.nav %}
+        {% assign active = false %}
+        {% if item.url == '/' and page.url == '/' %}{% assign active = true %}
+        {% elsif item.url != '/' and page.url contains item.url %}{% assign active = true %}{% endif %}
+        <a class="btn{% if active %} is-active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="walker" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+</header>

@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="panel">
+  <div class="panel-title">
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </p>
+  </div>
+  <div class="panel-body prose">
+    {{ content }}
+  </div>
+</article>
+<nav class="pager">
+  {% if page.previous %}<a class="btn" href="{{ page.previous.url | relative_url }}">◀ {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="btn" href="{{ page.next.url | relative_url }}">{{ page.next.title }} ▶</a>{% endif %}
+</nav>
