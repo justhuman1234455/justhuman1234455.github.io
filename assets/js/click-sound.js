@@ -51,7 +51,7 @@
   }
   var playedAt = 0;
   document.addEventListener("pointerdown", function (e) {
-    if (e.button === 0 && e.target.closest("a, button, .btn, .slot")) { play(); playedAt = Date.now(); }
+    if (e.button === 0 && e.target.closest("a, button, .btn, .slot") && !e.target.closest(".grass-block")) { play(); playedAt = Date.now(); }
   });
   // 같은 사이트 안의 링크는 소리가 들리도록 아주 잠깐(0.25초) 기다렸다가 이동해요.
   document.addEventListener("click", function (e) {
