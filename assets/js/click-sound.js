@@ -49,13 +49,13 @@
   document.addEventListener("pointerdown", function (e) {
     if (e.button === 0 && e.target.closest("a, button, .btn, .slot")) { play(); playedAt = Date.now(); }
   });
-  // 같은 사이트 안의 링크는 소리가 들리도록 아주 잠깐(0.15초) 기다렸다가 이동해요.
+  // 같은 사이트 안의 링크는 소리가 들리도록 아주 잠깐(0.25초) 기다렸다가 이동해요.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank") return;
     if (a.origin !== location.origin || a.getAttribute("href").charAt(0) === "#") return;
     e.preventDefault();
-    var wait = Math.max(0, 150 - (Date.now() - playedAt));
+    var wait = Math.max(0, 250 - (Date.now() - playedAt));
     setTimeout(function () { location.href = a.href; }, wait);
   });
   document.addEventListener("keydown", function (e) {
